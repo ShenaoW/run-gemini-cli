@@ -211,6 +211,23 @@ go to the [Gemini Assistant workflow documentation](./examples/workflows/gemini-
 <!-- END_AUTOGEN_OUTPUTS -->
 <!-- prettier-ignore-end -->
 
+Example usage:
+
+```yaml
+- name: Run Gemini
+  id: gemini
+  uses: google-github-actions/run-gemini-cli@main
+  with:
+    gemini_api_key: ${{ secrets.GEMINI_API_KEY }}
+    prompt: "Summarize this issue"
+
+- name: Use Gemini output
+  run: |
+    echo '${{ steps.gemini.outputs.summary }}'
+```
+
+The main model result is exposed through `steps.<id>.outputs.summary`, and captured error output is exposed through `steps.<id>.outputs.error`.
+
 ### Repository Variables
 
 We recommend setting the following values as repository variables so they can be reused across all workflows. Alternatively, you can set them inline as action inputs in individual workflows or to override repository-level values.
